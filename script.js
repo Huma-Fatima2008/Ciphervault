@@ -10,7 +10,7 @@ const clearBtn = document.getElementById("clearBtn");
 const keyRowEl = document.getElementById("keyRow");
 const keyHintEl = document.getElementById("keyHint");
 
-// Aapka apna XOR Cipher function (XOR encryption & decryption symmetric hoti hain)
+
 function xorCipher(text, key) {
     let result = "";
     for (let i = 0; i < text.length; i++) {
@@ -24,10 +24,10 @@ function xorCipher(text, key) {
 function updateCipherUI() {
     const cipher = cipherSelectEl.value;
 
-    if (cipher === "rot13") {
+    if (cipher === "baconian") {
         if (keyRowEl) keyRowEl.style.display = "none";
-        if (cipherKeyEl) cipherKeyEl.placeholder = "ROT13 needs no key";
-        if (keyHintEl) keyHintEl.textContent = "ROT13 uses a fixed shift of 13 (no key needed).";
+        if (cipherKeyEl) cipherKeyEl.placeholder = "baconian needs no key";
+        if (keyHintEl) keyHintEl.textContent = "Baconian cipher uses a fixed encoding (no key needed).";
     } else {
         if (keyRowEl) keyRowEl.style.display = "";
         if (cipher === "caesar") {
@@ -56,7 +56,7 @@ function runOperation(mode) {
         return;
     }
 
-    if (cipher !== "rot13" && !key) {
+    if (cipher !== "baconian" && !key) {
         alert("Please enter a secret key.");
         return;
     }
@@ -80,11 +80,11 @@ function runOperation(mode) {
                 ? caesarDecrypt(text, shift)
                 : decrypt(text, shift);
         }
-    } else if (cipher === "rot13") {
+    } else if (cipher === "baconian") {
         if (mode === "encrypt") {
-            output = typeof rot13Encrypt === "function" ? rot13Encrypt(text) : rot13Decrypt(text);
+            output = typeof baconianEncrypt === "function" ? baconianEncrypt(text) : baconianDecrypt(text);
         } else {
-            output = typeof rot13Decrypt === "function" ? rot13Decrypt(text) : rot13Encrypt(text);
+            output = typeof baconianDecrypt === "function" ? baconianDecrypt(text) : baconianEncrypt(text);
         }
     } else if (cipher === "columnar") {
         if (mode === "encrypt") {
