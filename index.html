@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CipherVault - Multi Cipher Suite</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>CipherVault</h1>
+            <p class="subtitle">Information Security Cipher Suite</p>
+        </header>
+
+        <div class="form-group">
+            <label for="cipherSelect">Select Cipher</label>
+            <select id="cipherSelect">
+                <option value="xor">XOR Cipher</option>
+                <option value="caesar">Caesar Cipher</option>
+                <option value="baconian">Baconian Cipher</option>
+                <option value="columnar">Columnar Transposition</option>
+                <option value="hill">Hill Cipher</option>
+            </select>
+            <small id="keyHint" class="hint"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="plainText">Input Text / Cipher Text</label>
+            <textarea id="plainText" rows="4" placeholder="Apna text yahan likhein..."></textarea>
+        </div>
+
+        <div class="form-group" id="keyRow">
+            <label for="cipherKey">Secret Key</label>
+            <input type="text" id="cipherKey" placeholder="Key likhein (e.g. secret)" />
+        </div>
+
+        <div class="btn-group">
+            <button id="encryptBtn" type="button" class="btn primary">Encrypt</button>
+            <button id="decryptBtn" type="button" class="btn accent">Decrypt</button>
+            <button id="clearBtn" type="button" class="btn secondary">Clear</button>
+        </div>
+
+        <div class="form-group">
+            <label for="outputText">Output</label>
+            <textarea id="outputText" rows="4" readonly placeholder="Result yahan aayega..."></textarea>
+        </div>
+    </main>
+
+    <footer class="footer">CipherVault • Information Security Cipher Suite</footer>
+
+    <script src="caesar.js"></script>
+    <script src="baconian.js"></script>
+    <script src="columnar.js"></script>
+    <script src="hillCipher.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
