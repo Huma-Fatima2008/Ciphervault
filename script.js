@@ -11,14 +11,26 @@ const keyRowEl = document.getElementById("keyRow");
 const keyHintEl = document.getElementById("keyHint");
 
 
-function xorCipher(text, key) {
-    let result = "";
-    for (let i = 0; i < text.length; i++) {
-        const textCode = text.charCodeAt(i);
-        const keyCode = key.charCodeAt(i % key.length);
-        result += String.fromCharCode(textCode ^ keyCode);
-    }
-    return result;
+function xorEncryptHex(text, key) {
+  if (!key) return "";
+  let hex = "";
+  for (let i = 0; i < text.length; i++) {
+    const x = text.charCodeAt(i) ^ key.charCodeAt(i % key.length);
+    hex += x.toString(16).padStart(2, "0");
+  }
+  return hex;
+}
+
+function xorDecryptHex(hex, key) {
+  if (!key) return "";
+  const clean = hex.trim();
+  let out = "";
+  for (let i = 0; i < clean.length; i += 2) {
+    const byte = parseInt(clean.slice(i, i + 2), 16);
+    if (Number.isNaN(byte)) return "";
+    out += String.fromCharCode(byte ^ key.charCodeAt((i / 2) % key.length));
+  }
+  return out;
 }
 
 function updateCipherUI() {
@@ -64,7 +76,9 @@ function runOperation(mode) {
     let output = "";
 
     if (cipher === "xor") {
-        output = xorCipher(text, key);
+      output = mode === "encrypt" 
+      ? xorEncryptHex (text, key)
+      : xorDecryptHex (text, key);
     } else if (cipher === "caesar") {
         const shift = Number(key);
         if (!Number.isInteger(shift)) {
